@@ -1,0 +1,12 @@
+diff --git a/config.py b/config.py
+index 0445cbc..524f0a9 100644
+--- a/config.py
++++ b/config.py
+@@ -25,6 +25,7 @@ def build_runner_cfg(obs_size) -> dict:
+         Словарь, готовый для передачи в OnPolicyRunner(..., train_cfg=...).
+     """
+     cfg = manipulation_params.rsl_rl_config(ENV_NAME).to_dict()
++    cfg["algorithm"]["entropy_coef"] = 0.03
+ 
+     # Конвертируем старый формат playground (ключ «policy») в RSL-RL 3.x
+     # (отдельные ключи «actor» и «critic» с полем class_name).

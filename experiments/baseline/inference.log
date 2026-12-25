@@ -1,0 +1,149 @@
+Загрузка чекпоинта: logs/baseline/model_1000.pt
+obs_shape: 66
+JITing reset and step
+Done JITing reset and step
+cfg={'algorithm': {'class_name': 'PPO', 'clip_param': 0.2, 'desired_kl': 0.01, 'entropy_coef': 0.01, 'gamma': 0.97, 'lam': 0.95, 'learning_rate': 0.001, 'max_grad_norm': 1.0, 'num_learning_epochs': 4, 'num_mini_batches': 8, 'schedule': 'adaptive', 'use_clipped_value_loss': True, 'value_loss_coef': 1.0}, 'checkpoint': -1, 'empirical_normalization': True, 'experiment_name': 'test', 'load_run': '-1', 'max_iterations': 100000, 'num_steps_per_env': 40, 'policy': {'activation': 'elu', 'actor_hidden_dims': [512, 256, 128], 'class_name': 'ActorCritic', 'critic_hidden_dims': [512, 256, 128], 'init_noise_std': 1.0}, 'resume': False, 'resume_path': None, 'run_name': '', 'runner_class_name': 'OnPolicyRunner', 'save_interval': 50, 'seed': 1}
+cfg={'algorithm': {'class_name': 'PPO', 'clip_param': 0.2, 'desired_kl': 0.01, 'entropy_coef': 0.01, 'gamma': 0.97, 'lam': 0.95, 'learning_rate': 0.001, 'max_grad_norm': 1.0, 'num_learning_epochs': 4, 'num_mini_batches': 8, 'schedule': 'adaptive', 'use_clipped_value_loss': True, 'value_loss_coef': 1.0}, 'checkpoint': -1, 'empirical_normalization': True, 'experiment_name': 'test', 'load_run': '-1', 'max_iterations': 100000, 'num_steps_per_env': 40, 'resume': False, 'resume_path': None, 'run_name': '', 'runner_class_name': 'OnPolicyRunner', 'save_interval': 50, 'seed': 1, 'actor': {'class_name': 'rsl_rl.models.mlp_model.MLPModel', 'hidden_dims': [512, 256, 128], 'activation': 'elu', 'distribution_cfg': {'class_name': 'rsl_rl.modules.distribution.GaussianDistribution', 'init_std': 1.0}}, 'critic': {'class_name': 'rsl_rl.models.mlp_model.MLPModel', 'hidden_dims': [512, 256, 128], 'activation': 'elu'}, 'obs_groups': {'actor': ['state'], 'critic': ['state']}}
+--------------------------------------------------------------------------------
+Resolved observation sets: 
+	 actor :  ['state']
+	 critic :  ['state']
+--------------------------------------------------------------------------------
+Actor Model: MLPModel(
+  (obs_normalizer): Identity()
+  (distribution): GaussianDistribution()
+  (mlp): MLP(
+    (0): Linear(in_features=66, out_features=512, bias=True)
+    (1): ELU(alpha=1.0)
+    (2): Linear(in_features=512, out_features=256, bias=True)
+    (3): ELU(alpha=1.0)
+    (4): Linear(in_features=256, out_features=128, bias=True)
+    (5): ELU(alpha=1.0)
+    (6): Linear(in_features=128, out_features=8, bias=True)
+  )
+)
+Critic Model: MLPModel(
+  (obs_normalizer): Identity()
+  (mlp): MLP(
+    (0): Linear(in_features=66, out_features=512, bias=True)
+    (1): ELU(alpha=1.0)
+    (2): Linear(in_features=512, out_features=256, bias=True)
+    (3): ELU(alpha=1.0)
+    (4): Linear(in_features=256, out_features=128, bias=True)
+    (5): ELU(alpha=1.0)
+    (6): Linear(in_features=128, out_features=1, bias=True)
+  )
+)
+Среда:    PandaPickCube
+Эпизодов: 10
+
+…/site-packages/jax/_src/interpreters/xla.py:119: RuntimeWarning: overflow encountered in cast
+  return np.asarray(x, dtypes.canonicalize_dtype(x.dtype))
+  Эпизод 1/10: reward = 1437.48, захват: ✔, успех: ✔ (расстояние до цели = 0.011 м, threshold = 0.05 м)
+
+  0%|          | 0/76 [00:00<?, ?it/s]
+  3%|▎         | 2/76 [00:00<00:05, 13.28it/s]
+ 17%|█▋        | 13/76 [00:00<00:01, 58.47it/s]
+ 33%|███▎      | 25/76 [00:00<00:00, 83.20it/s]
+ 50%|█████     | 38/76 [00:00<00:00, 97.73it/s]
+ 67%|██████▋   | 51/76 [00:00<00:00, 105.92it/s]
+ 84%|████████▍ | 64/76 [00:00<00:00, 110.81it/s]
+100%|██████████| 76/76 [00:00<00:00, 97.44it/s] 
+  Эпизод 2/10: reward = 1577.66, захват: ✔, успех: ✔ (расстояние до цели = 0.008 м, threshold = 0.05 м)
+
+  0%|          | 0/76 [00:00<?, ?it/s]
+  4%|▍         | 3/76 [00:00<00:02, 28.76it/s]
+ 20%|█▉        | 15/76 [00:00<00:00, 77.92it/s]
+ 36%|███▌      | 27/76 [00:00<00:00, 95.28it/s]
+ 51%|█████▏    | 39/76 [00:00<00:00, 103.52it/s]
+ 67%|██████▋   | 51/76 [00:00<00:00, 108.43it/s]
+ 83%|████████▎ | 63/76 [00:00<00:00, 111.34it/s]
+ 99%|█████████▊| 75/76 [00:00<00:00, 113.34it/s]
+100%|██████████| 76/76 [00:00<00:00, 103.58it/s]
+  Эпизод 3/10: reward = 1519.97, захват: ✔, успех: ✔ (расстояние до цели = 0.006 м, threshold = 0.05 м)
+
+  0%|          | 0/76 [00:00<?, ?it/s]
+  7%|▋         | 5/76 [00:00<00:01, 47.91it/s]
+ 22%|██▏       | 17/76 [00:00<00:00, 88.13it/s]
+ 39%|███▉      | 30/76 [00:00<00:00, 103.52it/s]
+ 57%|█████▋    | 43/76 [00:00<00:00, 110.73it/s]
+ 74%|███████▎  | 56/76 [00:00<00:00, 114.43it/s]
+ 91%|█████████ | 69/76 [00:00<00:00, 116.62it/s]
+100%|██████████| 76/76 [00:00<00:00, 109.43it/s]
+  Эпизод 4/10: reward = 1267.00, захват: ✔, успех: ✔ (расстояние до цели = 0.027 м, threshold = 0.05 м)
+
+  0%|          | 0/76 [00:00<?, ?it/s]
+  7%|▋         | 5/76 [00:00<00:01, 48.50it/s]
+ 24%|██▎       | 18/76 [00:00<00:00, 91.91it/s]
+ 41%|████      | 31/76 [00:00<00:00, 105.15it/s]
+ 58%|█████▊    | 44/76 [00:00<00:00, 111.47it/s]
+ 75%|███████▌  | 57/76 [00:00<00:00, 114.74it/s]
+ 92%|█████████▏| 70/76 [00:00<00:00, 116.73it/s]
+100%|██████████| 76/76 [00:00<00:00, 109.94it/s]
+  Эпизод 5/10: reward = 1603.35, захват: ✔, успех: ✔ (расстояние до цели = 0.005 м, threshold = 0.05 м)
+
+  0%|          | 0/76 [00:00<?, ?it/s]
+  7%|▋         | 5/76 [00:00<00:01, 48.35it/s]
+ 24%|██▎       | 18/76 [00:00<00:00, 91.83it/s]
+ 41%|████      | 31/76 [00:00<00:00, 105.50it/s]
+ 58%|█████▊    | 44/76 [00:00<00:00, 111.87it/s]
+ 75%|███████▌  | 57/76 [00:00<00:00, 115.04it/s]
+ 92%|█████████▏| 70/76 [00:00<00:00, 117.27it/s]
+100%|██████████| 76/76 [00:00<00:00, 110.38it/s]
+  Эпизод 6/10: reward = 1636.13, захват: ✔, успех: ✔ (расстояние до цели = 0.005 м, threshold = 0.05 м)
+
+  0%|          | 0/76 [00:00<?, ?it/s]
+  5%|▌         | 4/76 [00:00<00:01, 39.50it/s]
+ 22%|██▏       | 17/76 [00:00<00:00, 88.58it/s]
+ 39%|███▉      | 30/76 [00:00<00:00, 103.61it/s]
+ 57%|█████▋    | 43/76 [00:00<00:00, 110.38it/s]
+ 74%|███████▎  | 56/76 [00:00<00:00, 114.61it/s]
+ 91%|█████████ | 69/76 [00:00<00:00, 116.72it/s]
+100%|██████████| 76/76 [00:00<00:00, 109.36it/s]
+  Эпизод 7/10: reward = 1517.77, захват: ✔, успех: ✔ (расстояние до цели = 0.004 м, threshold = 0.05 м)
+
+  0%|          | 0/76 [00:00<?, ?it/s]
+  7%|▋         | 5/76 [00:00<00:01, 48.56it/s]
+ 24%|██▎       | 18/76 [00:00<00:00, 91.85it/s]
+ 41%|████      | 31/76 [00:00<00:00, 105.52it/s]
+ 58%|█████▊    | 44/76 [00:00<00:00, 112.32it/s]
+ 75%|███████▌  | 57/76 [00:00<00:00, 115.67it/s]
+ 92%|█████████▏| 70/76 [00:00<00:00, 117.81it/s]
+100%|██████████| 76/76 [00:00<00:00, 110.78it/s]
+  Эпизод 8/10: reward = 1365.43, захват: ✔, успех: ✔ (расстояние до цели = 0.012 м, threshold = 0.05 м)
+
+  0%|          | 0/76 [00:00<?, ?it/s]
+  8%|▊         | 6/76 [00:00<00:01, 56.81it/s]
+ 25%|██▌       | 19/76 [00:00<00:00, 94.62it/s]
+ 42%|████▏     | 32/76 [00:00<00:00, 106.37it/s]
+ 59%|█████▉    | 45/76 [00:00<00:00, 112.18it/s]
+ 76%|███████▋  | 58/76 [00:00<00:00, 115.38it/s]
+ 93%|█████████▎| 71/76 [00:00<00:00, 117.46it/s]
+100%|██████████| 76/76 [00:00<00:00, 111.01it/s]
+  Эпизод 9/10: reward = 1552.53, захват: ✔, успех: ✔ (расстояние до цели = 0.006 м, threshold = 0.05 м)
+
+  0%|          | 0/76 [00:00<?, ?it/s]
+  7%|▋         | 5/76 [00:00<00:01, 48.95it/s]
+ 24%|██▎       | 18/76 [00:00<00:00, 91.92it/s]
+ 41%|████      | 31/76 [00:00<00:00, 105.76it/s]
+ 58%|█████▊    | 44/76 [00:00<00:00, 111.97it/s]
+ 75%|███████▌  | 57/76 [00:00<00:00, 115.43it/s]
+ 92%|█████████▏| 70/76 [00:00<00:00, 117.45it/s]
+100%|██████████| 76/76 [00:00<00:00, 110.63it/s]
+  Эпизод 10/10: reward = 1594.62, захват: ✔, успех: ✔ (расстояние до цели = 0.010 м, threshold = 0.05 м)
+
+  0%|          | 0/76 [00:00<?, ?it/s]
+  7%|▋         | 5/76 [00:00<00:01, 48.70it/s]
+ 22%|██▏       | 17/76 [00:00<00:00, 89.04it/s]
+ 38%|███▊      | 29/76 [00:00<00:00, 101.84it/s]
+ 54%|█████▍    | 41/76 [00:00<00:00, 108.15it/s]
+ 70%|██████▉   | 53/76 [00:00<00:00, 111.79it/s]
+ 86%|████████▌ | 65/76 [00:00<00:00, 113.68it/s]
+100%|██████████| 76/76 [00:00<00:00, 107.51it/s]
+
+Итого: захватов 10/10, success rate = 10/10, средняя награда 1507.19
+
+Сохранение видео: logs/baseline/baseline.mp4 (760 кадров, 25 fps)
+…/.py/cpython-3.11.18-macos-aarch64-none/lib/python3.11/subprocess.py:1885: RuntimeWarning: os.fork() was called. os.fork() is incompatible with multithreaded code, and JAX is multithreaded, so this will likely lead to a deadlock.
+  self.pid = _fork_exec(
+Готово!
